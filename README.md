@@ -1,53 +1,55 @@
-# WIFORCE project-template
+# WIFORCE: Getting started
 
-Generic template for projects that benefit from the support of the **Data and Computation Support Center**
+Source for the **Getting started** website of the Data and Computation Support
+Centre, built with [Quarto](https://quarto.org) and published to GitHub Pages at
+<https://wiforce.github.io/getting_started/>.
 
-## Purpose
+## Layout
 
-Establish a standardised template to increase code re-usability. Make sure that common resources are easily found (_e.g._ HPC specific configurations) and re-used to speed up adoption of new technologies and lower the threshold to using large scale computation tools on High-Performance Centers.
+| Path | What it is |
+|---|---|
+| `site/` | The Quarto website project |
+| `site/_quarto.yml` | Site config: title, navbar, sidebar, theme |
+| `site/index.qmd`, `site/about.qmd` | Home and About pages |
+| `site/pages/` | Guides. Every `.qmd` here (subfolders too) is rendered; add new ones to the navbar, sidebar and home page in `site/_quarto.yml` and `site/index.qmd` |
+| `.github/workflows/publish.yml` | Renders the site and deploys it to GitHub Pages on every push to `main` |
+| `doc/` | Project description (`dataset_description.yml`) |
+| `pixi.toml` | Environment (Quarto, Python, Jupyter) and tasks |
 
-## Usage
+## Working on the site
 
-* The easiest is to just use that repository as a template when creating new repositories.
+1. [Install pixi](https://pixi.prefix.dev/latest/installation/).
+2. Preview with live reload at http://localhost:4200:
 
-* Fork me and create Push-Requests (PR) if you would like to suggest new content.
+   ```bash
+   pixi run preview
+   ```
+
+3. Build the static site into `site/_site/`:
+
+   ```bash
+   pixi run render
+   ```
+
+### Adding pages from another Quarto site
+
+Copy the `.qmd` files into `site/pages/`, along with any images or data they
+reference (keep the relative paths the same). Then check:
+
+- **Front matter**: per-page `format:` or `execute:` options override this site's config. Remove them unless a page really needs them.
+- **Links**: links to other pages of the old site need updating to their new paths.
+- **Code cells**: Python cells run with the pixi environment. Add any packages they need to `pixi.toml` (`pixi add <package>`). R cells would need `r-base` and `r-rmarkdown` added.
+- **Menus**: new pages are not added to the menus automatically. Add each one to `navbar` and `sidebar` in `site/_quarto.yml`, and to the list on `site/index.qmd`.
+
+## Publishing
+
+Pushes to `main` trigger `.github/workflows/publish.yml`, which renders the site
+with pixi and deploys it. In the repository's **Settings → Pages**, **Source**
+must be set to **GitHub Actions** (one-time setup).
 
 ## License
 
-By default the repository will be licensed CC-BY-NC-SA-4.0. See the [deed](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en) and the [legal text](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en), but briefly, anyone will be free to share and adapt provided they give appropriate credit, do not use the work for commercial applications and share their work alike. You are of course welcome to change the licensing scheme, see the [Creative Commons documentation](https://creativecommons.org/share-your-work/cclicenses/) and their [licence chooser](https://creativecommons.org/chooser/).
+- Website content and documentation (`site/`, `doc/`, READMEs): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), see [`LICENSE-docs`](LICENSE-docs).
+- Code and configuration (workflows, scripts, `src/`): [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/), see [`LICENSE`](LICENSE).
 
-## Content
-
-At the moment, very limited. It's mostly an empty shell with pre-defined directories and README.md placeholders.
-
-### Pixi
-
-Pixi is a the latest in a series of [package management tools](https://pixi.prefix.dev/latest/). It does not only support `python` but is polyglot. It allows for very easily reproducing project environments. While only used as a python package manager in this repository, it can much more; _i.e._ you can use it to handle the projects, linking github repositories, writing tasks, etc. See the [Development](#development) section below for example on how it is set up and used in this template directory.
-
-### Python
-
-The `src/python` directory contains a python script that can be used together with the YAML config file found in the `doc` directory to instantiate a repository from this template.
-
-### YAML
-
-YAML is [Yet Another Markup Language](https://en.wikipedia.org/wiki/YAML) often used for creating configuration files.
-
-The YAML template can be used together with the python script aforementioned to instantiate a repository. But **MORE IMPORTANTLY**, it should be used to document the project and data that new repository will be associated with.
-
-## Development
-
-If you want to contribute to this repository, create a fork and generate push requests (PR).
-
-If you want to create new YAML templates (or tinker the existing one) and the related python code:
-
-1. [install pixi](https://pixi.prefix.dev/latest/installation/)
-2. run the default environment installation: `pixi install`
-3. test it: `pixi run python3 src/python/instantiate_template_repos.py`
-
-If you want to test (not dry-run) the template instantiation code in the `src/python` directory, make sure to also have the [gh CLI](https://cli.github.com/) installed and to have authenticated `gh auth login`.
-
-## FAQ
-
-* What's in it for me to use the template?
-
-  A standardised format that increases data and code re-use. It also has the potential to increase visibility and prompt collaborations, as repositories will be hosted under the same "umbrella".
+Both licences allow free use, sharing and adaptation for non-commercial purposes.

@@ -1,11 +1,22 @@
 [workspace]
-authors = ["WIFORCE <nicolas.delhomme@slu.se>"]
+authors = ["Lizel Potgieter"]
 channels = ["conda-forge"]
-name = "project-template"
-platforms = ["linux-64"]
+name = "getting_started"
+platforms = ["linux-64", "osx-arm64", "osx-64"]
 version = "0.1.0"
+description = "WIFORCE getting-started website, built with Quarto and published to GitHub Pages"
 
 [tasks]
+# Build the site into site/_site
+render = "quarto render site"
+# Live-reloading local preview at http://localhost:4200
+preview = "quarto preview site --port 4200"
+# Remove build output
+clean = "rm -rf site/_site site/.quarto"
 
 [dependencies]
+quarto = "*"
+python = "3.12.*"
+# Lets .qmd pages that contain Python code cells execute
+jupyter = "*"
 pyyaml = ">=6.0.3,<7"

@@ -1,0 +1,83 @@
+project:
+  type: website
+  output-dir: _site
+  # Render every .qmd under site/, including pages pulled in from other sites
+  render:
+    - "*.qmd"
+    - "pages/**/*.qmd"
+
+website:
+  title: "WIFORCE: Getting started"
+  site-url: https://wiforce.github.io/getting_started/
+  repo-url: https://github.com/WIFORCE/getting_started
+  repo-subdir: site
+  repo-actions: [edit, issue]
+  page-navigation: true
+  # Site-wide full-text search: icon in the navbar, opens an overlay.
+  # Press "f", "/" or "s" on any page to open it.
+  search:
+    location: navbar
+    type: overlay
+    keyboard-shortcut: ["f", "/", "s"]
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - text: Foundations
+        menu:
+          - href: pages/linux.qmd
+            text: Linux
+          - href: pages/pixi.qmd
+            text: Pixi
+          - href: pages/containers.qmd
+            text: Containers
+      - text: Workflows
+        menu:
+          - href: pages/nextflow.qmd
+            text: Nextflow
+          - href: pages/nf-core.qmd
+            text: nf-core
+      - text: AI
+        menu:
+          - href: pages/ai.qmd
+            text: "Caution: AI in bioinformatics"
+          - href: pages/ai_literacy.qmd
+            text: AI literacy
+      - href: about.qmd
+        text: About
+    right:
+      - icon: github
+        href: https://github.com/WIFORCE/getting_started
+  sidebar:
+    style: docked
+    contents:
+      - index.qmd
+      - section: Foundations
+        contents:
+          - pages/linux.qmd
+          - pages/pixi.qmd
+          - pages/containers.qmd
+      - section: Workflows
+        contents:
+          - pages/nextflow.qmd
+          - pages/nf-core.qmd
+      - section: AI
+        contents:
+          - pages/ai.qmd
+          - pages/ai_literacy.qmd
+      - about.qmd
+  page-footer:
+    center: "Content licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)"
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    toc: true
+    code-copy: true
+
+execute:
+  # Re-run code only when a page changes; commit site/_freeze if you add code cells
+  freeze: auto

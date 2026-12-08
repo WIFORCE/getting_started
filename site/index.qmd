@@ -1,0 +1,26 @@
+---
+title: "Getting started"
+subtitle: "Data and Computation Support Centre"
+---
+
+Welcome! This site collects guides for getting started with the tools and
+infrastructure supported by the **Data and Computation Support Centre**.
+
+Use the menus above or the sidebar to move between guides, or press
+<kbd>/</kbd> to search the whole site.
+
+## Foundations
+
+- [A brief introduction to Linux](pages/linux.qmd)
+- [Introduction to Pixi](pages/pixi.qmd)
+- [Containers](pages/containers.qmd)
+
+## Workflows
+
+- [Nextflow](pages/nextflow.qmd)
+- [nf-core introduction](pages/nf-core.qmd)
+
+## AI
+
+- [Caution: AI in bioinformatics](pages/ai.qmd)
+- [AI literacy and implementation at VF](pages/ai_literacy.qmd)
