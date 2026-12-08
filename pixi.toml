@@ -1,0 +1,11 @@
+[workspace]
+authors = ["WIFORCE <nicolas.delhomme@slu.se>"]
+channels = ["conda-forge"]
+name = "project-template"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+pyyaml = ">=6.0.3,<7"
