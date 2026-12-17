@@ -1,0 +1,158 @@
+---
+title: "Local LLM Implementation"
+author: "Lizel Potgieter"
+---
+
+
+::: {.callout-note}
+
+This section starts with commands so that you can just refer back to them without lots of scrolling, but if you want to go through definitions and some other technical bits, that's all below the fun bit
+
+:::
+
+
+## How to run the models locally
+
+### Something to run the LLM
+You need to have a program that runs the LLM. I like [ollama](https://ollama.com) for this. [llama.cpp](https://github.com/ggml-org/llama.cpp) also works really nicely if you don't need a GUI. Examples here will be with ollama syntax for ease of explanation.
+
+
+::: {.callout-note}
+
+You can also connect Ollama to [Claude Code](https://claude.com/product/claude-code) and run your local models through there
+
+:::
+
+
+There are plenty of services that run LLM's locally for different uses. For more information see this [review](https://www.storagereview.com/best/local-llm-tools) (accessed 17.12.2026).
+
+Some tools worth highlighting, in my opinion:
+
+- [LM Studio](https://lmstudio.ai/) allows you to search GGUF/MLS models in-app and can run local servers for VS Code. This is generally used in benchmarking
+- [Jan](https://www.jan.ai/) is an open-source desktop client bundling `llama.cpp`.
+- [AnythingLLM](https://anythingllm.com) is an open-source desktop app geared towards local documents, agents, and multi-user setups, i.e. an all-in-one local workspace
+
+`Ollama` usually runs a server in the background consistently. If you are running it through an environment like [Pixi](pixi.qmd), you will have to run the following to run prompts
+```{.bash}
+ollama serve
+```
+
+### Pulling the LLM
+
+::: {.callout-note collapse="true"}
+If you are running `Ollama` through `Pixi`, you have to run the `pull` command through a environment terminal. For examples on how to do this, please have a look at this [repo](https://github.com/WIFORCE/agent-demo).
+:::
+
+You need to pull the LLM to your local machine. To pull the [ministral](https://mistral.ai) instruct model from the [ollama library](https://ollama.com/library/ministral-3) and the reasoning model with the same quantisation from [Hugging Face](https://huggingface.co/mistralai/Ministral-3-8B-Reasoning-2512-GGUF). You'd run these from the command line/terminal on any operating system. 
+
+```{.bash}
+# Pulling from the Ollama library
+ollama pull ministral-3:8b
+
+#Pulling from the Hugging Face repository
+ollama pull hf.co/mistralai/Ministral-3-8B-Reasoning-2512-GGUF:Q4_K_M
+```
+
+If you are pulling from the ollama library, you don't need to specify the repository you are pulling from, instead you would use the name (`ministral-3`) in the library, and, if applicable, the model size (`8b`, i.e. 8 billion parameters). If you are pulling from an external repository, you have to specify the repository (`hf.co`), the author (`mistralai`), and the exact model with its quantisation (`Ministral-3-8B-Reasoning-2512-GGUF:Q4_K_M`, where `Q4_K_M` is the quantisation).
+
+To see the models you have available on your system
+
+```{.bash}
+ollama list
+```
+
+### Querying the LLM
+
+You can query the LLM through the command line by including your prompt in inverted commas
+
+```{.bash}
+ollama run ministral-3:8b "hello"
+```
+
+You can also query the LLM through the Ollama GUI. From that drop-down list in the bottom right corner, you can select the model you would like to use.
+
+![Saying "hello" to ministral](figures/ai/ollama_hello.png)
+
+### Running Tasks Locally
+
+This holds true if you want to run single tasks, or if you want to spin up multiple agents through a controller.
+
+To run tasks locally, it works best to have very clearly defined tasks! These small models are not the same as frontier models, and if you ask them to produce a lot of their own code, you will get some wonky or broken results. Treat them as if they are toddlers trying to meet your requirements with as little effort as possible.
+Running tasks locally usually involves at least one script where the system prompts you want the LLM to react are written into the script. For the time being, please consult this [repo](https://github.com/WIFORCE/agent-demo/tree/main). 
+
+## Why run LLM's locally?
+
+Using LLM's locally has many advantages. 
+
+-   Once you have downloaded the model, it stays on your machine unchanged until you do something with it. As with other software, having version stability greatly aids in [reproducibility](https://www.gofair.foundation/fair-principles) in research
+-   You can query these models while being entirely offline.
+-   Your prompts cannot be used to train new models
+-   Your data doesn't leave your machine (unless you explicitly send it somewhere).
+-   You have a lot of control over how the model behaves by changing performance parameters.
+-   Tokens don't cost money.
+
+Unfortunately it is not all sunshine and roses. There are some disadvantages to using the models locally as well that should be considered.
+
+-   The smaller models are not as powerful as the frontier models and make mistakes and/or hallucinate at a higher rate.
+-   Your local hardware is not the same as a data center that takes the same amount of power and water to run as a town, so there is an upper limit of the kinds of models you can run locally. 
+ 
+
+## Definitions
+
+|Term|Definition|
+|-|----|
+|Agent|an AI system that uses an LLM as the core decision-maker to reason through a goal, choose and run tools, and run steps until a task is complete|
+|Activations|The temporary numerical values produced inside the network's layers as it processes input and generates tokens|
+|Active parameters|The specific learned weights that participate in computing a single token during inference|
+|Attention layers|A component inside a transformer model that lets tokens look at other tokens in a sequence and weigh how relevant they are to one another|
+|Biases|Unintentional tendencies to favour groups, viewpoints, positions, or opinions based on biases in the training data|
+|Context window|The maximum number of tokens an LLM can process and hold in its active memory at one point. This includes user input and LLM output|
+|Controller|The decision-making or orchestration layer in an AI system. It is usually paired with code, memory, and guardrails to be able to decide on steps for the tasks, tools, and/or sub-agents that must be used|
+|GGUF|Single file binary format built for running LLM's locally. Contains weights, architecture, and tokeniser info|
+|Inference|Process of running a trained LLM on new input without changing the learned weights|
+|KV cache|Key-value cache. Memory optimisation during LLM text generation that saves previously computed key and value attention vectors so that the model doesn't have to recalculate them for every token. During the **prefill phase**, the model processes input tokens at once and computes the key (k) and value (v) vectors across attention layers and writes them to memory. in the **decode phase**, the model generates one token at a time, and computes only the new token's query, key, and value vectors, then reuses the cached K and V vectors from earlier tokens. During the **appending state**, each newly generated token's K and V vectors are added to the cache for future steps|
+|MCP|Model Context Protocol. Open standard that connects LLM's to external data sources, tools, and apps|
+|LLM|Large Language Model|
+|Parameter|The internal numerical values, mostly weights and biases, the model learns to predict the next token in a series. These are different from *hyperparameters* like `temperature` and `max_tokens`|
+|Quantisation|A compression technique that reduces the memory footprint of a model, and speeds up inference by storing the numerical parameters in lower precision formats. There are fewer bits per number, and values are scaled and rounded to fit the narrower range. For more information, refer to the [Hugging Face Guide](https://huggingface.co/docs/optimum/en/concept_guides/quantization)|
+|RAG|Retrieval-Augmented Generation. It is an architecture that connects the LLM to a knowledge bank it can use to inform its predictions|
+|Token|A chunk of text (a whole word, part of a word, punctuation, or character) that is broken into input and converted to numbers to process and generate language. As an approximation, 4 characters or 75% of a word is a token in English|
+|Weights|The numerical value stored inside the neural network that determine how strongly one piece of data influences another. These are learned during training and fixed during normal use|
+|Harness Flags|
+|`MAX_STEPS`|how many times each step is allowed to be retried per worker. If it has failed a certain number of times, it yields an error|
+|`num_ctx`|context window size in tokens a model can hold at once. It directly controls how much memory is allocated to the KV cache (linear increase). Setting it too low will result in automatic truncation without necessarily including an error. |
+|`num_predict`|maximum number of tokens a model can generate in a response. (setting a cap is important to ensure responses don't ramble or repeat indefinitely)|
+|`temperature`|how random the choice of the next token is. Value commonly between `0` and `1`, but can even go as high as `1.5` or `2`. `0` will almost always result in the same answer, while higher values give more varied, but less predictable, answers|
+|`top_k`|number of tokens the net token predictor has to choose from when selecting the next word. Narrowing down the list of next tokens to choose from speeds up computation.|
+|`top_p`|nucleus sampling. LLM's rank next-token candidates by probability from most to least likely, and pick from a list whose cumulative probabilities add up to the chosen value between `0` and `1`. Values closer to `0` favours high probability tokens while values closer to `1` allow for more variety|
+
+These are some typical parameters I use when running LLM's locally through local scripts: 
+```{.bash}
+MODEL = os.environ.get("AGENT_MODEL", "qwen3:14b")
+MAX_STEPS = 30
+THINK = os.environ.get("AGENT_THINK", "0") == "1"
+OPTIONS = {
+    "temperature": 0.6 if THINK else 0.7,
+    "top_p": 0.95 if THINK else 0.8,
+    "top_k": 20,
+    "num_ctx": 32768 if THINK else 16384,
+    "num_predict": 8192 if THINK else 4096,
+}
+```
+
+## Where to get these models
+
+There are many repositories that host LLM's
+
+- [Hugging Face](https://huggingface.co) has the "standard" models as well as many niche models.
+- [ollama Library](https://ollama.com/library) for typical models with minimal setup
+
+## How to choose the model for you
+
+There are many aspects that you must consider when you choose the LLM for your usecase
+
+- Whether your hardware is capable of running the LLM. There are some calculators like this [one](https://www.local-llm.net/evaluate/hardware-sizing/) to calculate the hardware requirements of preset or custom local models
+- Determine the scope of your project. Do you really need a broad model that has been quantised down for your machine to handle, or are you better off with a narrower model that is fine-tuned to your kinds of tasks like coding, or image analysis?
+- How the LLM performs with the kinds of task you are employing it for. There are many different benchmarks that are used to evaluate model performance. There are some open-source initiatives like [Awesome-LLM](https://github.com/hannibal046/awesome-llm) and [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) that collect, and aggregate data. 
+- When you download a model, you must be sure to download the format that you can use. For users aiming to use it to give plain language queries to, ensure you are pulling `GGUF` files. There are other models that are not chat models that will not respond in this way!
+- It is also advised that you have some benchmarking questions that resemble the kinds of tasks you will be using the model for so that you can get an actual feel for how the models respond

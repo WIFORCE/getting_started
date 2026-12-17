@@ -1,5 +1,6 @@
 ---
 title: "Caution: AI in Bioinformatics"
+author: "Lizel Potgieter"
 ---
 
 ::: {.callout-caution}

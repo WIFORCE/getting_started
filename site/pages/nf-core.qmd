@@ -1,8 +1,7 @@
 ---
 title: "nfcore introduction"
+author: "Amrei Binzer-Panchal, Lizel Potgieter"
 ---
-
-This page has been provided by [Amrei Binzer-Panchal](https://github.com/amrei-bp).
 
 ![source: [nf-core](https://nf-co.re/)](figures/nf-core/nf-core_logo.png){.class width=70%}
 
@@ -40,22 +39,3 @@ Once you have understood how to run a nf-core pipeline their **consistency and s
 Using the nf-core launcher, will **check your input**, and automatically **generate commands and configuration** files.
 
 And this is on top of all nextflow functionality such as portability, reproducibility and the resume-at-fault option!
-
-## Finding and evaluating a pipeline
-
-From the nf-core homepage, we can search for pipelines. We are going to demo the [rnaseq](https://nf-co.re/rnaseq/3.20.0) pipeline. You can see that there is a lot going on in this pipeline! We will chat more about these things in class rather than including screenshots of everything.
-
-![rnaseq landing page](figures/nf-core/rnaseq_landing_page.png)
-
-Under the `Usage`, you will find a lot of information that describes the pipeline, including input information, the `samplesheet.csv` (which we will have to set up with our data later).
-
-Under the `Parameters` tab you will find information on all of the things that we will set up in the next step. 
-
-Under the `Output` tab, you will find information on the expected output generated from the pipeline. This is useful to help you interpret what the pipeline produces.
-
-::: {.callout-important}
-## To do for you
-Look through the available pipelines and see if there is one that is interesting for you and your project. 
-
-In the next part we will set up a nf-core pipeline with the test profile, so then you can test the pipeline that is most interesting for you. 
-:::

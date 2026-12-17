@@ -1,5 +1,6 @@
 ---
 title: "A Brief Introduction to Linux"
+author: "Lizel Potgieter"
 ---
 
 ## Introduction

@@ -1,5 +1,5 @@
 ---
-title: "AI Literacy and Implementation at VF"
+title: "AI Literacy and Implementation"
 subtitle: "Department of Plant Breeding — VF Report"
 author: "Lizel Potgieter"
 date: 2026-08-19

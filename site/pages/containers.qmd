@@ -1,5 +1,6 @@
 ---
 title: "Containers"
+author: "Lizel Potgieter"
 ---
 ## Reproducibility in Bioinformatics
 

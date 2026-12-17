@@ -1,5 +1,6 @@
 ---
 title: "Introduction to Pixi"
+author: "Lizel Potgieter"
 ---
 
 ## Introduction

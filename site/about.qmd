@@ -6,4 +6,4 @@ This site is maintained by the Data and Computation Support Centre in the
 [WIFORCE](https://github.com/WIFORCE) GitHub organisation.
 
 The source lives at <https://github.com/WIFORCE/getting_started>. Found a
-mistake? Use the **Edit this page** or **Report an issue** links on any page.
+mistake? Use the **Report an issue** links on any page.

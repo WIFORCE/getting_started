@@ -22,5 +22,6 @@ Use the menus above or the sidebar to move between guides, or press
 
 ## AI
 
+- [Local implementation of LLM's](pages/local_llms.qmd)
 - [Caution: AI in bioinformatics](pages/ai.qmd)
-- [AI literacy and implementation at VF](pages/ai_literacy.qmd)
+- [AI literacy and implementation](pages/ai_literacy.qmd)

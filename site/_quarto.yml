@@ -39,6 +39,8 @@ website:
             text: nf-core
       - text: AI
         menu:
+          - href: pages/local_llms.qmd
+            text: Local LLMs
           - href: pages/ai.qmd
             text: "Caution: AI in bioinformatics"
           - href: pages/ai_literacy.qmd
@@ -63,6 +65,7 @@ website:
           - pages/nf-core.qmd
       - section: AI
         contents:
+          - pages/local_llms.qmd
           - pages/ai.qmd
           - pages/ai_literacy.qmd
       - about.qmd

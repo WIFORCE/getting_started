@@ -1,5 +1,6 @@
 ---
 title: "Nextflow"
+author: "Amrei Binzer-Panchal"
 ---
 
 [Amrei Binzer-Panchal](https://github.com/amrei-bp).
@@ -31,13 +32,6 @@ There are in principle two different flavors of workflow managers: [snakemake](h
 In nextflow, your scripts are turned into `processes`, connected by `channels` that contain the data - input, output etc. The order of the processes, and their interaction with each other, is specfied in the `workflow scope`. 
 
 ![source: [Software carpentries](https://carpentries-incubator.github.io/workflows-nextflow/01-getting-started-with-nextflow.html)](figures/nextflow/channel-process_fqc.png){.class width=80%}
-
-::: {.callout-note}
-
-In this course, we will not write our own processes, or pipeline. However, if you are interested, there are a lot of very good training materials available online.
-
-:::
-
 
 The executable part of the processes, the so called `script`, can be written in any language, so in theory you could always choose the language that is best suited for the job (in practice you might be limited to the languages you know). However, the **modularity** of the processes allows for easy re-use of existing scripts and processes.
 
